@@ -58,7 +58,7 @@ public final class Evaluator {
             .toArray();
         
         //Check that there are no pairs
-        for(int i = 0; i < cards.length - 1; i++){
+        for(int i = 1; i < cards.length; i++){
             if(cards[i] == cards[i-1]) return false;
         }
 

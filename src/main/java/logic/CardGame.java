@@ -8,7 +8,6 @@ public class CardGame {
     private final List<Deck.Card> hand = new ArrayList<>();
     private int credit = 100;
     private int bet;
-    private double multiplier;
     private boolean hasDrawn;
     private boolean roundInProgress;
 
@@ -34,7 +33,7 @@ public class CardGame {
 
     public int finishRound(){
         HandType type = Evaluator.evaluate(hand);
-        int payout = (int) Math.round(type.getScore() * bet * multiplier);
+        int payout = (int) Math.round(type.getScore() * bet);
         credit += payout;
         roundInProgress = false;
         return payout;
@@ -49,6 +48,7 @@ public class CardGame {
         if(roundInProgress) throw new IllegalStateException("Cannot change bet during a round");
         if(bet <= 0) throw new IllegalArgumentException("Bet must be positive");
         this.bet = bet;
-        multiplier = 1.0 + (bet - 1) * 0.05;
     }
+    public int getBet() { return bet; }
+    
 }
