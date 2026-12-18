@@ -49,6 +49,8 @@ public class App extends Application {
     private final Button startBtn = new Button("Start");
     private final Button discardBtn = new Button("Discard");
     private final Button finishBtn = new Button("Finish");
+    private final Button sortRankBtn = new Button("Sort by rank");
+    private final Button sortSuitBtn = new Button("Sort by suit");
 
     @Override
     public void start(Stage stage) {
@@ -83,7 +85,7 @@ public class App extends Application {
         // Controls at the bottom
         betSpinner.setEditable(false);
         betSpinner.setPrefWidth(90);
-        HBox controls = new HBox(10, betSpinner, setBetBtn, startBtn, discardBtn, finishBtn);
+        HBox controls = new HBox(10, betSpinner, setBetBtn, startBtn, discardBtn, finishBtn, sortRankBtn, sortSuitBtn);
         controls.setAlignment(Pos.CENTER);
         controls.setPadding(new Insets(15));
         controls.setStyle("-fx-background-color: #1b1b1b;");
@@ -95,6 +97,8 @@ public class App extends Application {
         startBtn.setOnAction(e -> onStart());
         discardBtn.setOnAction(e -> onDiscard());
         finishBtn.setOnAction(e -> onFinish());
+        sortRankBtn.setOnAction(e -> sortHand(true));
+        sortSuitBtn.setOnAction(e -> sortHand(false));
 
         BorderPane root = new BorderPane();
         root.setCenter(table);
@@ -147,6 +151,19 @@ public class App extends Application {
         refreshCards();
         updateInfo();
         updateUi();
+    }
+
+    private void sortHand(boolean byRank) {
+        List<Deck.Card> before = game.getHand();
+        List<Deck.Card> keep = new ArrayList<>();
+        for(int i : selected) keep.add(before.get(i));
+        if (byRank) game.sortHandByRank();
+        else game.sortHandBySuit();
+
+        List<Deck.Card> after = game.getHand();
+        selected.clear();
+        for(Deck.Card c : keep) selected.add(after.indexOf(c));
+        refreshCards();
     }
 
     // ---------- Cards ----------
@@ -243,6 +260,9 @@ public class App extends Application {
         startBtn.setDisable(phase != Phase.IDLE);
         discardBtn.setDisable(phase != Phase.DEALT);
         finishBtn.setDisable(phase == Phase.IDLE);
+        boolean hasCards = !game.getHand().isEmpty();
+        sortRankBtn.setDisable(!hasCards);
+        sortSuitBtn.setDisable(!hasCards);
     }
 
     private static Label title(String text) {

@@ -7,7 +7,7 @@ public class CardGame {
     private Deck deck;
     private final List<Deck.Card> hand = new ArrayList<>();
     private int credit = 100;
-    private int bet;
+    private int bet = 1;
     private boolean hasDrawn;
     private boolean roundInProgress;
 
@@ -50,5 +50,12 @@ public class CardGame {
         this.bet = bet;
     }
     public int getBet() { return bet; }
-    
+
+    public void sortHandByRank() {
+        hand.sort(Comparator.comparing(Deck.Card::rank).thenComparing(Deck.Card::suit));
+    }
+    public void sortHandBySuit() {
+        hand.sort(Comparator.comparing(Deck.Card::suit).thenComparing(Deck.Card::rank));
+    }
+
 }
